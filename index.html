@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FableForge — Architect prompts for Claude Fable 5</title>
+  <meta name="description" content="FableForge guides you from a rough idea to a production-grade prompt for long autonomous execution loops on Claude Fable 5. Guided builder, BYOK AI architect, and a gallery of 100 spectacular prompts." />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/app.css" />
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js" defer></script>
+</head>
+<body>
+  <!-- ===================== NAV ===================== -->
+  <header class="nav">
+    <div class="wrap">
+      <a href="#/" class="brand" aria-label="FableForge home">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <use href="#logo-mark" />
+        </svg>
+        <span class="brand-name">Fable<b>Forge</b></span>
+      </a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" id="navToggle">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#/studio" class="nav-link" data-route="studio">Studio</a>
+        <a href="#/gallery" class="nav-link" data-route="gallery">Gallery</a>
+        <a href="#/skill" class="nav-link" data-route="skill">Skill</a>
+        <a href="#/studio" class="btn btn-primary btn-sm nav-cta">Open Studio</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="app">
+
+    <!-- ===================== LANDING ===================== -->
+    <section class="view" id="view-home">
+      <div class="hero">
+        <div class="hero-grid"></div>
+        <div class="wrap">
+          <div class="hero-inner">
+            <span class="hero-chip"><span class="dot"></span> claude-fable-5 · long-horizon model</span>
+            <h1>From a rough idea to a <span class="accent">production-grade autonomous prompt</span>.</h1>
+            <p class="hero-sub">FableForge is a prompt architect for long autonomous execution loops on Claude Fable 5. Answer five questions and get a complete, token-conscious prompt — or chat with an AI architect that runs on your own key.</p>
+            <div class="hero-actions">
+              <a href="#/studio" class="btn btn-primary btn-lg">Start building <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              <a href="#/gallery" class="btn btn-ghost btn-lg">Browse 100 prompts</a>
+            </div>
+            <div class="hero-trust">
+              <span class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Works with zero API key</span>
+              <span class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> BYOK — keys never leave your browser</span>
+              <span class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> No backend, no signup</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- How it works -->
+      <div class="section wrap">
+        <div class="section-head">
+          <span class="eyebrow">How it works</span>
+          <h2>Describe. Architect. Run.</h2>
+          <p>A disciplined path from intent to a prompt your agent can run unattended for hours.</p>
+        </div>
+        <div class="steps">
+          <div class="step-card">
+            <div class="step-num">01</div>
+            <h3>Describe</h3>
+            <p>Walk through a five-step interview — mission, environment, horizon, boundaries, and done condition — the exact questions a senior prompt architect would ask.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">02</div>
+            <h3>Architect</h3>
+            <p>FableForge assembles the eleven-section prompt architecture deterministically, or an AI architect on your own key refines it in conversation.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">03</div>
+            <h3>Run</h3>
+            <p>Copy the prompt with its operator run-sheet — effort, harness, cost, and risk notes — and launch a long autonomous loop with confidence.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gallery teaser -->
+      <div class="section wrap" style="padding-top:0">
+        <div class="teaser-head">
+          <div class="section-head" style="margin-bottom:0">
+            <span class="eyebrow">Featured prompts</span>
+            <h2>Spectacular things to run overnight</h2>
+          </div>
+          <a href="#/gallery" class="btn btn-outline">View all 100 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <div class="feat-grid" id="featuredGrid"></div>
+      </div>
+
+      <!-- Skill CTA -->
+      <div class="section wrap" style="padding-top:0">
+        <div class="skill-band">
+          <span class="eyebrow">The skill</span>
+          <h2>Drop the architect into any agent.</h2>
+          <p>The Fable 5 Prompt Architect ships as a single portable skill file. Add it to Claude Code, Cursor, or your own harness and any model becomes a Fable 5 prompt architect.</p>
+          <div class="hero-actions">
+            <a href="#/skill" class="btn btn-primary btn-lg">Read the skill</a>
+            <button class="btn btn-ghost btn-lg" data-download-skill>Download .md</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== STUDIO ===================== -->
+    <section class="view" id="view-studio">
+      <div class="page-head wrap">
+        <span class="eyebrow">Studio</span>
+        <h1>Build your Fable 5 prompt</h1>
+        <p>Use the Guided Builder with no key at all, or bring your own key and let an AI architect write it in conversation.</p>
+      </div>
+      <div class="studio wrap">
+        <div class="mode-tabs" role="tablist">
+          <button class="mode-tab active" data-mode="guided" role="tab">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            Guided Builder
+          </button>
+          <button class="mode-tab" data-mode="ai" role="tab">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/></svg>
+            AI Architect <span class="badge" style="margin-left:4px">BYOK</span>
+          </button>
+        </div>
+
+        <!-- Guided Builder panel -->
+        <div class="studio-panel active" id="panel-guided">
+          <div class="builder-layout">
+            <div class="builder-form">
+              <div class="wizard-progress" id="wizProgress"></div>
+              <form id="wizardForm"></form>
+              <div class="wizard-nav">
+                <button class="btn btn-ghost" id="wizPrev" type="button">Back</button>
+                <button class="btn btn-primary" id="wizNext" type="button">Next</button>
+              </div>
+            </div>
+            <div class="builder-output">
+              <div class="output-head">
+                <h3>Generated prompt</h3>
+                <div class="output-tools">
+                  <button class="copy-btn" id="guidedCopy" data-copy-target="guidedOutput">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                    Copy
+                  </button>
+                  <button class="copy-btn" id="guidedDownload">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                    .md
+                  </button>
+                </div>
+              </div>
+              <div class="output-body"><div class="md" id="guidedOutput"></div></div>
+              <div class="wordcount" id="guidedWordcount"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- AI Architect panel -->
+        <div class="studio-panel" id="panel-ai">
+          <div class="chat-layout">
+            <aside class="chat-config">
+              <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> Connection</h3>
+
+              <div class="field">
+                <label for="providerSel">Provider</label>
+                <select class="select" id="providerSel">
+                  <option value="openrouter">OpenRouter</option>
+                  <option value="ollama">Ollama Cloud</option>
+                  <option value="custom">Custom base URL</option>
+                </select>
+              </div>
+
+              <div class="field" id="baseUrlField" style="display:none">
+                <label for="baseUrlInput">Base URL <span class="sub">OpenAI-compatible, ends before /chat/completions</span></label>
+                <input class="input mono" id="baseUrlInput" placeholder="https://api.example.com/v1" />
+              </div>
+
+              <div class="field">
+                <label for="modelSel">Model</label>
+                <select class="select mono" id="modelSel"><option>Loading…</option></select>
+                <input class="input mono" id="modelInput" placeholder="provider/model-id" style="display:none;margin-top:var(--space-2)" />
+                <span class="sub" id="modelHint"></span>
+              </div>
+
+              <div class="field">
+                <label for="apiKeyInput">API key <span class="sub">Stored only in this browser's localStorage</span></label>
+                <input class="input mono" id="apiKeyInput" type="password" placeholder="sk-…" autocomplete="off" />
+                <div class="key-status unset" id="keyStatus">No key saved</div>
+                <div style="display:flex;gap:var(--space-2);margin-top:var(--space-3)">
+                  <button class="btn btn-primary btn-sm" id="saveKeyBtn" type="button">Save key</button>
+                  <button class="btn btn-ghost btn-sm" id="clearKeyBtn" type="button">Clear</button>
+                </div>
+              </div>
+
+              <div class="privacy-note">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <span>Your key and messages go directly from this page to the provider. Nothing is sent to a FableForge server — there isn't one.</span>
+              </div>
+            </aside>
+
+            <div class="chat-main">
+              <div class="chat-bar">
+                <span class="model-tag"><span class="dot"></span> <span id="chatModelTag">openrouter</span></span>
+                <button class="copy-btn" id="chatClear">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                  New chat
+                </button>
+              </div>
+              <div class="chat-scroll" id="chatScroll">
+                <div class="chat-empty" id="chatEmpty">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                  <h3>Architect a prompt by chatting</h3>
+                  <p>Describe what you want your agent to do overnight. The architect uses the full Fable 5 skill as its system prompt. Add a key on the left to begin.</p>
+                </div>
+              </div>
+              <div class="chat-quickbar">
+                <button class="btn btn-ghost btn-sm" id="useGuidedBtn">Use answers from Guided Builder</button>
+              </div>
+              <div class="chat-input-wrap">
+                <textarea class="chat-input" id="chatInput" placeholder="Describe the autonomous task…" rows="1"></textarea>
+                <button class="chat-send" id="chatSend" aria-label="Send">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== GALLERY ===================== -->
+    <section class="view" id="view-gallery">
+      <div class="page-head wrap">
+        <span class="eyebrow">Gallery</span>
+        <h1>100 spectacular prompts</h1>
+        <p>Battle-ready prompts for long autonomous runs. Open any card for the full prompt, copy it, or refine it in the Studio.</p>
+      </div>
+      <div class="section wrap" style="padding-top:var(--space-10)">
+        <div class="gallery-controls">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="search" id="gallerySearch" placeholder="Search prompts by title, pitch, or keyword…" aria-label="Search prompts" />
+          </div>
+          <div class="filter-pills" id="filterPills"></div>
+        </div>
+        <div class="gallery-count" id="galleryCount"></div>
+        <div id="galleryContainer"></div>
+      </div>
+    </section>
+
+    <!-- ===================== SKILL ===================== -->
+    <section class="view" id="view-skill">
+      <div class="page-head wrap">
+        <span class="eyebrow">The skill</span>
+        <h1>Fable 5 Prompt Architect</h1>
+        <p>Drop this skill into any agent — Claude Code, Cursor, your own harness — and it becomes a Fable 5 prompt architect.</p>
+      </div>
+      <div class="section wrap" style="padding-top:var(--space-10)">
+        <div class="skill-layout">
+          <article class="skill-doc md" id="skillDoc"></article>
+          <aside class="skill-side">
+            <div class="skill-card">
+              <h3>Portable agent skill</h3>
+              <p>A single markdown file. It carries everything a model needs to interview you and write a complete Fable 5 prompt — no dependencies.</p>
+              <button class="btn btn-primary btn-block" data-download-skill>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                Download skill
+              </button>
+              <div class="filemeta">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+                fable5-prompt-architect.md
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-brand">
+        <a href="#/" class="brand" aria-label="FableForge home">
+          <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><use href="#logo-mark" /></svg>
+          <span class="brand-name">Fable<b>Forge</b></span>
+        </a>
+        <p>A prompt architect for long autonomous execution loops on Claude Fable 5. Static, client-side, and key-safe.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="#/studio">Studio</a>
+          <a href="#/gallery">Gallery</a>
+          <a href="#/skill">Skill</a>
+        </div>
+        <div class="footer-col">
+          <h4>Build modes</h4>
+          <a href="#/studio">Guided Builder</a>
+          <a href="#/studio">AI Architect</a>
+          <a href="#/gallery">Prompt library</a>
+        </div>
+      </div>
+      <div class="footer-meta">
+        <span>FableForge · built for claude-fable-5</span>
+        <span class="mono">Keys live in your browser only · No backend</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="promptModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <div class="modal-top">
+          <h2 id="modalTitle"></h2>
+          <button class="modal-close" id="modalClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+        </div>
+        <div class="pcard-meta" id="modalMeta"></div>
+      </div>
+      <div class="modal-body"><pre id="modalPrompt"></pre></div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" id="modalCopy">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copy prompt
+        </button>
+        <button class="btn btn-primary" id="modalRefine">Refine in Studio</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span id="toastMsg"></span></div>
+
+  <!-- Inline SVG logo defs -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="logo-mark" viewBox="0 0 32 32">
+        <!-- Forge anvil + autonomous loop motif -->
+        <circle cx="16" cy="16" r="13" stroke="currentColor" stroke-width="1.6" stroke-dasharray="4 3.4" opacity="0.55"/>
+        <path d="M16 6 a10 10 0 0 1 9.2 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <path d="M25.2 9.4 L25.6 12.6 L22.4 12.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <path d="M11 14 h10 l-1.6 3.4 h-4.2 v3.2 h3 v2.2 h-8.4 v-2.2 h3 v-3.2 h-2.4 z" fill="currentColor"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/builder.js" defer></script>
+  <script src="js/chat.js" defer></script>
+  <script src="js/gallery.js" defer></script>
+  <script src="js/skill.js" defer></script>
+  <script src="js/app.js" defer></script>
+<script data-pplx-inline-edit>
+(function () {
+  if (window === window.top) return;
+
+  const allowedParentOrigins = ["https://www.perplexity.ai","https://perplexity.ai","https://testing.perplexity.ai","https://staging.perplexity.ai","https://*.preview.i.perplexity.ai","http://localhost:3000","http://127.0.0.1:3000","http://localhost:5173","http://127.0.0.1:5173"];
+  const MAX_FONT_BYTES = 500 * 1024;
+  const MAX_TOTAL_FONT_BYTES = 2 * 1024 * 1024;
+  let scrollForwarding = false;
+  let scrollRaf = 0;
+  let trustedTopOrigin = null;
+
+  // Allow entries like "https://*.preview.i.perplexity.ai" — the wildcard
+  // matches a single DNS label (no dots), so "https://*.foo" cannot stretch
+  // across multiple labels.
+  function matchesAllowedOrigin(origin) {
+    if (!origin) return false;
+    for (const entry of allowedParentOrigins) {
+      if (!entry.includes("*")) {
+        if (entry === origin) return true;
+        continue;
+      }
+      const pattern = new RegExp(
+        "^" +
+          entry.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, "[^.]+") +
+          "$",
+      );
+      if (pattern.test(origin)) return true;
+    }
+    return false;
+  }
+
+  // Trust decision: when the sender is same-origin-visible (event.origin is a
+  // real origin like https://www.perplexity.ai) we trust event.origin directly.
+  // When event.origin is "null" (opaque broker srcdoc), we fall back to the
+  // broker's stamped `parentOrigin` to identify the top window. The fallback
+  // is claim-only — we rely on the browser's native `targetOrigin` enforcement
+  // on the response path (see postToTrustedTop) to ensure replies can't be
+  // delivered to anyone but the actual top window of that claimed origin.
+  function getTrustedParentOrigin(event) {
+    const forwardedParentOrigin =
+      typeof event.data.parentOrigin === "string" ? event.data.parentOrigin : null;
+    const parentOrigin = event.origin === "null" ? forwardedParentOrigin : event.origin;
+    return matchesAllowedOrigin(parentOrigin) ? parentOrigin : null;
+  }
+
+  // All responses go to window.top with targetOrigin = the allowlisted origin.
+  // An attacker that iframes us inside their own null-origin broker can claim
+  // any parentOrigin they like, but the browser will drop the reply whenever
+  // the real top's origin doesn't match — so the screenshot never leaves.
+  function postToTrustedTop(message) {
+    if (!trustedTopOrigin) return;
+    try {
+      window.top.postMessage(message, trustedTopOrigin);
+    } catch (_error) {}
+  }
+
+  function inlineAll(original, clone) {
+    if (original.nodeType !== 1 || clone.nodeType !== 1) return;
+
+    try {
+      const computedStyle = getComputedStyle(original);
+      // cssText on a computed style is the serialized declaration in modern
+      // Chromium/Safari — a single read beats enumerating ~400 longhand
+      // properties. Firefox returns "" here, so we fall back on empty.
+      const serialized = computedStyle.cssText;
+      if (serialized) {
+        clone.style.cssText = serialized;
+      } else {
+        const parts = new Array(computedStyle.length);
+        for (let index = 0; index < computedStyle.length; index += 1) {
+          const property = computedStyle[index];
+          parts[index] = `${property}:${computedStyle.getPropertyValue(property)};`;
+        }
+        clone.style.cssText = parts.join("");
+      }
+    } catch (_error) {}
+
+    const originalChildren = original.children;
+    const clonedChildren = clone.children;
+    for (
+      let index = 0;
+      index < originalChildren.length && index < clonedChildren.length;
+      index += 1
+    ) {
+      inlineAll(originalChildren[index], clonedChildren[index]);
+    }
+  }
+
+  function extractFontUrl(srcValue) {
+    const matches = [
+      ...srcValue.matchAll(
+        /url\(["']?([^"')]+)["']?\)(?:\s*format\(["']?([^"')]+)["']?\))?/gi,
+      ),
+    ];
+    if (matches.length === 0) return null;
+    const woff2 = matches.find((m) => m[2] && m[2].toLowerCase().includes("woff2"));
+    if (woff2) return woff2[1];
+    const woff = matches.find((m) => m[2] && m[2].toLowerCase().includes("woff"));
+    if (woff) return woff[1];
+    return matches[0][1];
+  }
+
+  // Cache resolved font URL -> data URI across captures. Fonts on a page
+  // essentially never change, and a batch run emits multiple captures back to
+  // back — without this we'd refetch + re-base64 every time.
+  const fontDataUriCache = new Map();
+  const SRC_DECLARATION_RE = /src\s*:\s*[^;}]+/i;
+
+  async function fetchAsDataUri(url) {
+    if (fontDataUriCache.has(url)) return fontDataUriCache.get(url);
+    let dataUri = null;
+    try {
+      const response = await fetch(url, { mode: "cors", credentials: "omit" });
+      if (response.ok) {
+        const blob = await response.blob();
+        if (blob.size <= MAX_FONT_BYTES) {
+          dataUri = await new Promise((resolve) => {
+            const reader = new FileReader();
+            reader.onloadend = () =>
+              resolve(typeof reader.result === "string" ? reader.result : null);
+            reader.onerror = () => resolve(null);
+            reader.readAsDataURL(blob);
+          });
+        }
+      }
+    } catch (_error) {
+      dataUri = null;
+    }
+    fontDataUriCache.set(url, dataUri);
+    return dataUri;
+  }
+
+  function collectFontFaceRuleTexts() {
+    const rules = [];
+    for (const sheet of document.styleSheets) {
+      let cssRules;
+      try {
+        cssRules = sheet.cssRules;
+      } catch (_error) {
+        continue;
+      }
+      if (!cssRules) continue;
+      for (const rule of cssRules) {
+        const cssText = rule.cssText || "";
+        if (cssText.startsWith("@font-face")) rules.push(cssText);
+      }
+    }
+    return rules;
+  }
+
+  async function buildInlinedFontCss() {
+    const ruleTexts = collectFontFaceRuleTexts();
+    if (ruleTexts.length === 0) return null;
+
+    const resolved = ruleTexts.map((cssText) => {
+      if (!SRC_DECLARATION_RE.test(cssText)) return null;
+      const srcMatch = cssText.match(/src\s*:\s*([^;}]+)[;}]/i);
+      if (!srcMatch) return null;
+      const url = extractFontUrl(srcMatch[1]);
+      if (!url) return null;
+      try {
+        return { cssText, url: new URL(url, document.baseURI).href };
+      } catch (_error) {
+        return null;
+      }
+    });
+
+    const dataUris = await Promise.all(
+      resolved.map((entry) => (entry ? fetchAsDataUri(entry.url) : Promise.resolve(null))),
+    );
+
+    const inlined = [];
+    let totalBytes = 0;
+    for (let index = 0; index < resolved.length; index += 1) {
+      const entry = resolved[index];
+      const dataUri = dataUris[index];
+      if (!entry || !dataUri) continue;
+      const approxBytes = dataUri.length * 0.75;
+      if (totalBytes + approxBytes > MAX_TOTAL_FONT_BYTES) break;
+      totalBytes += approxBytes;
+      inlined.push(entry.cssText.replace(SRC_DECLARATION_RE, `src: url("${dataUri}")`));
+    }
+    return inlined.length > 0 ? inlined.join("\n") : null;
+  }
+
+  function stripExternal(clone) {
+    const images = clone.querySelectorAll("img");
+    for (let index = 0; index < images.length; index += 1) {
+      const src = images[index].getAttribute("src");
+      if (src && !src.startsWith("data:")) images[index].removeAttribute("src");
+    }
+
+    const elements = clone.querySelectorAll("*");
+    for (let index = 0; index < elements.length; index += 1) {
+      const style = elements[index].style.cssText;
+      if (style && style.includes("url(")) {
+        elements[index].style.cssText = style.replace(
+          /url\(["']?(?!data:)[^)"']*["']?\)/gi,
+          "none",
+        );
+      }
+    }
+  }
+
+  function emitScroll() {
+    scrollRaf = 0;
+    if (!scrollForwarding) return;
+    postToTrustedTop({
+      type: "INLINE_EDIT_SCROLL",
+      scrollX: window.scrollX,
+      scrollY: window.scrollY,
+    });
+  }
+
+  window.addEventListener(
+    "scroll",
+    function () {
+      if (!scrollForwarding || scrollRaf) return;
+      scrollRaf = requestAnimationFrame(emitScroll);
+    },
+    { passive: true, capture: true },
+  );
+
+  async function handleCaptureRequest(event) {
+    const requestId = event.data.requestId;
+    const scrollX = window.scrollX;
+    const scrollY = window.scrollY;
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+
+    function postResult(dataUrl) {
+      postToTrustedTop({
+        type: "INLINE_EDIT_SCREENSHOT_RESULT",
+        requestId,
+        dataUrl,
+        scrollX,
+        scrollY,
+      });
+    }
+
+    try {
+      // Wait for any pending web fonts to resolve so both inline metrics and
+      // the @font-face inlining below see the same loaded faces.
+      if (document.fonts && document.fonts.ready) {
+        try {
+          await document.fonts.ready;
+        } catch (_error) {}
+      }
+
+      const clone = document.documentElement.cloneNode(true);
+      inlineAll(document.documentElement, clone);
+
+      const removedNodes = clone.querySelectorAll("script,link[rel=\"stylesheet\"],style");
+      for (let index = 0; index < removedNodes.length; index += 1) {
+        removedNodes[index].remove();
+      }
+
+      stripExternal(clone);
+
+      // Re-embed web fonts as data-URI @font-face rules so the SVG rasterizer
+      // can resolve them — external font URLs aren't fetched during
+      // foreignObject rendering, which would otherwise force a fallback face
+      // and change text metrics.
+      const inlinedFontCss = await buildInlinedFontCss();
+      if (inlinedFontCss) {
+        const styleEl = document.createElement("style");
+        styleEl.textContent = inlinedFontCss;
+        const head = clone.querySelector("head");
+        if (head) head.appendChild(styleEl);
+        else clone.insertBefore(styleEl, clone.firstChild);
+      }
+
+      const html = new XMLSerializer().serializeToString(clone);
+      const svg =
+        `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">` +
+        '<foreignObject width="100%" height="100%">' +
+        `<div xmlns="http://www.w3.org/1999/xhtml" style="width:${width}px;height:${height}px;overflow:hidden">` +
+        `<div style="position:relative;left:-${scrollX}px;top:-${scrollY}px">` +
+        html +
+        "</div></div></foreignObject></svg>";
+      const svgUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+      const image = new Image();
+      image.onload = function () {
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        canvas.getContext("2d").drawImage(image, 0, 0);
+        postResult(canvas.toDataURL("image/png"));
+      };
+      image.onerror = function () {
+        postResult(null);
+      };
+      image.src = svgUrl;
+    } catch (_error) {
+      postResult(null);
+    }
+  }
+
+  window.addEventListener("message", function (event) {
+    if (!event.data) return;
+    // Only accept messages from the direct parent frame. Blocks sibling /
+    // unrelated-window postMessage senders that could otherwise reach us.
+    if (event.source !== window.parent) return;
+
+    const trustedParentOrigin = getTrustedParentOrigin(event);
+    if (!trustedParentOrigin) return;
+    trustedTopOrigin = trustedParentOrigin;
+
+    if (event.data.type === "INLINE_EDIT_SCROLL_START") {
+      scrollForwarding = true;
+      emitScroll();
+      return;
+    }
+
+    if (event.data.type === "INLINE_EDIT_SCROLL_STOP") {
+      scrollForwarding = false;
+      if (scrollRaf) cancelAnimationFrame(scrollRaf);
+      scrollRaf = 0;
+      return;
+    }
+
+    if (event.data.type !== "INLINE_EDIT_CAPTURE_REQUEST") return;
+
+    handleCaptureRequest(event);
+  });
+})();
+
+
+</script></body>
+</html>
